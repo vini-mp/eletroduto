@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimensionamento de Eletrodutos</title>
+
+<style>
+:root {
+  --bg: #f3f6fa;
+  --panel: #fff;
+  --ink: #172033;
+  --muted: #64748b;
+  --line: #dbe3ed;
+  --accent: #1769aa;
+  --accent-dark: #105487;
+  --soft: #eaf3fb;
+  --danger: #9f3434;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 8px 28px rgba(22,40,65,.07);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 25px;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #bdc9d8;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--accent-dark);
+}
+
+.secondary {
+  background: var(--soft);
+  color: var(--accent-dark);
+}
+
+.secondary:hover {
+  background: #dcecf9;
+}
+
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  min-height: 94px;
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.result-value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.inch-value {
+  font-size: 21px;
+  font-weight: 700;
+  color: #25364d;
+  margin-top: 3px;
+}
+
+.message {
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.table-wrap {
+  display: none;
+  margin-top: 24px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.table-wrap.visible {
+  display: block;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 13px;
+}
+
+caption {
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 800;
+  background: #f7f9fc;
+}
+
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 7px;
+}
+
+thead th {
+  background: #eaf0f6;
+}
+
+tbody th {
+  background: #f7f9fc;
+}
+
+td.selected {
+  background: #d7ebfb;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  font-weight: 800;
+}
+
+.footnote {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  body { padding: 14px 10px; }
+  .panel { padding: 19px 15px; }
+  .fields { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+<section class="panel">
+
+<h1>Dimensionamento do eletroduto</h1>
+
+<p class="subtitle">
+Selecione a seção nominal dos condutores e a quantidade de condutores para consultar o tamanho nominal do eletroduto, conforme tabela de dimensões.
+</p>
+
+<div class="fields">
+
+<div>
+<label for="secao">Seção nominal do condutor (mm²)</label>
+<select id="secao">
+<option value="">Selecione a seção</option>
+</select>
+</div>
+
+<div>
+<label for="condutores">Número de condutores no eletroduto</label>
+<select id="condutores">
+<option value="">Selecione a quantidade</option>
+<option value="2">2 condutores</option>
+<option value="3">3 condutores</option>
+<option value="4">4 condutores</option>
+<option value="5">5 condutores</option>
+<option value="6">6 condutores</option>
+<option value="7">7 condutores</option>
+<option value="8">8 condutores</option>
+<option value="9">9 condutores</option>
+<option value="10">10 condutores</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="primary" id="calcular">
+Consultar tamanho
+</button>
+
+<button class="secondary" id="verTabela">
+Visualizar dimensões
+</button>
+
+<button class="secondary" id="verPolegadas">
+Visualizar polegadas
+</button>
+
+</div>
+
+<div class="result" aria-live="polite">
+
+<div class="result-label">
+Tamanho nominal do eletroduto
+</div>
+
+<div class="result-value" id="resultado">—</div>
+
+<div class="inch-value" id="polegada"></div>
+
+<p class="message" id="mensagem">
+Escolha os dois campos e clique em “Consultar tamanho”.
+</p>
+
+</div>
+
+<!-- TABELA DE DIMENSÕES -->
+
+<div class="table-wrap" id="tabelaWrap">
+
+<table id="tabela">
+
+<caption>
+Tabela de dimensões — Tamanho nominal do eletroduto (mm)
+</caption>
+
+<thead>
+<tr>
+<th rowspan="2">Seção nominal<br>(mm²)</th>
+<th colspan="9">Número de condutores no eletroduto</th>
+</tr>
+
+<tr>
+<th>2</th><th>3</th><th>4</th>
+<th>5</th><th>6</th><th>7</th>
+<th>8</th><th>9</th><th>10</th>
+</tr>
+</thead>
+
+<tbody id="corpoTabela"></tbody>
+
+</table>
+</div>
+
+<!-- TABELA DE POLEGADAS -->
+
+<div class="table-wrap" id="polegadasWrap">
+
+<table>
+
+<caption>
+Conversão de milímetros para polegadas
+</caption>
+
+<thead>
+<tr>
+<th>Polegadas</th>
+<th>Milímetros</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><th>½”</th><td>15</td></tr>
+<tr><th>¾”</th><td>20</td></tr>
+<tr><th>1”</th><td>25</td></tr>
+<tr><th>1 ¼”</th><td>32</td></tr>
+<tr><th>1 ½”</th><td>40</td></tr>
+<tr><th>2”</th><td>50</td></tr>
+<tr><th>2 ½”</th><td>60</td></tr>
+<tr><th>3”</th><td>75</td></tr>
+<tr><th>4”</th><td>100</td></tr>
+</tbody>
+
+</table>
+</div>
+
+<p class="footnote">
+“—” indica combinação não disponível na tabela fornecida.
+</p>
+
+</section>
+</main>
+
+<script>
+
+// QUANTIDADE DE CONDUTORES
+const quantidades = [2,3,4,5,6,7,8,9,10];
+
+// TABELA DE CONVERSÃO PARA POLEGADAS
+const polegadas = {
+  15: '½”',
+  20: '¾”',
+  25: '1”',
+  32: '1 ¼”',
+  40: '1 ½”',
+  50: '2”',
+  60: '2 ½”',
+  75: '3”',
+  100: '4”'
+};
+
+// TABELA DE DIMENSÕES
+const dados = {
+
+  "1.5":  [16,16,16,16,16,16,20,20,20],
+  "2.5":  [16,16,16,20,20,20,20,25,25],
+  "4":    [16,16,20,20,20,25,25,25,25],
+  "6":    [16,20,20,25,25,25,25,32,32],
+  "10":   [20,20,25,25,32,32,32,40,40],
+  "16":   [20,25,25,32,32,40,40,40,40],
+  "25":   [25,32,32,40,40,50,50,50,50],
+  "35":   [25,32,40,40,50,50,50,50,60],
+  "50":   [32,40,40,50,50,60,60,60,75],
+  "70":   [40,40,50,60,60,60,75,75,75],
+  "95":   [40,50,60,60,75,75,75,85,85],
+  "120":  [50,50,60,75,75,75,85,85,null],
+  "150":  [50,60,60,75,85,85,null,null,null],
+  "185":  [50,75,75,85,85,null,null,null,null],
+  "240":  [60,75,85,null,null,null,null,null,null]
+
+};
+
+// ELEMENTOS HTML
+const secao = document.getElementById('secao');
+const condutores = document.getElementById('condutores');
+const resultado = document.getElementById('resultado');
+const polegada = document.getElementById('polegada');
+const mensagem = document.getElementById('mensagem');
+
+const tabelaWrap = document.getElementById('tabelaWrap');
+const botaoTabela = document.getElementById('verTabela');
+
+const polegadasWrap = document.getElementById('polegadasWrap');
+const botaoPolegadas = document.getElementById('verPolegadas');
+
+
+// CONSULTAR DIMENSÃO
+function consultar() {
+
+  const s = secao.value;
+  const n = Number(condutores.value);
+
+  if (!s || !condutores.value) {
+
+    resultado.textContent = '—';
+    polegada.textContent = '';
+
+    mensagem.textContent =
+      'Selecione a seção e o número de condutores.';
+
+    mensagem.className = 'message error';
+    return;
+  }
+
+  const valor = dados[s][n - 2];
+
+  if (valor === null || valor === undefined) {
+
+    resultado.textContent = 'Não disponível';
+    polegada.textContent = '';
+
+    mensagem.textContent =
+      'Essa combinação não possui valor indicado na tabela de dimensões.';
+
+    mensagem.className = 'message error';
+    return;
+  }
+
+  resultado.textContent = valor + ' mm';
+
+  // PROCURA A CORRESPONDÊNCIA EXATA OU A PRÓXIMA DIMENSÃO SUPERIOR
+  const dimensoesDisponiveis =
+    Object.keys(polegadas).map(Number).sort((a,b) => a-b);
+
+  const dimensaoConversao =
+    dimensoesDisponiveis.find(mm => mm >= valor);
+
+  if (dimensaoConversao !== undefined) {
+
+    const arredondou = dimensaoConversao !== valor;
+
+    polegada.textContent = arredondou
+      ? `Equivalente: ${polegadas[dimensaoConversao]} (próxima dimensão acima)`
+      : `Equivalente: ${polegadas[dimensaoConversao]}`;
+
+  } else {
+
+    polegada.textContent =
+      'Não há dimensão correspondente ou superior na tabela de conversão.';
+
+  }
+
+  mensagem.textContent =
+    `${s.replace('.', ',')} mm² • ${n} condutores`;
+
+  mensagem.className = 'message';
+
+  atualizarDestaque();
+}
+
+
+// MONTAR TABELA E SELETOR
+function montarTabela() {
+
+  const corpo = document.getElementById('corpoTabela');
+
+  const secoesOrdenadas =
+    Object.keys(dados).sort((a,b) => Number(a)-Number(b));
+
+  secoesOrdenadas.forEach(s => {
+
+    const option = document.createElement('option');
+
+    option.value = s;
+    option.textContent = s.replace('.', ',') + ' mm²';
+
+    secao.appendChild(option);
+
+  });
+
+  secoesOrdenadas.forEach(s => {
+
+    const valores = dados[s];
+
+    const tr = document.createElement('tr');
+
+    const th = document.createElement('th');
+
+    th.textContent = s.replace('.', ',');
+
+    tr.appendChild(th);
+
+    valores.forEach((v,i) => {
+
+      const td = document.createElement('td');
+
+      td.textContent = v === null ? '—' : v;
+
+      td.dataset.secao = s;
+      td.dataset.quantidade = quantidades[i];
+
+      tr.appendChild(td);
+
+    });
+
+    corpo.appendChild(tr);
+
+  });
+
+}
+
+
+// DESTACAR CÉLULA SELECIONADA
+function atualizarDestaque() {
+
+  document.querySelectorAll('#tabela td.selected')
+    .forEach(td => td.classList.remove('selected'));
+
+  if (!secao.value || !condutores.value) return;
+
+  const alvo = document.querySelector(
+    `#tabela td[data-secao="${secao.value}"][data-quantidade="${condutores.value}"]`
+  );
+
+  if (alvo) alvo.classList.add('selected');
+
+}
+
+
+// EVENTOS
+document.getElementById('calcular')
+  .addEventListener('click', consultar);
+
+secao.addEventListener('change', () => {
+  if (condutores.value) consultar();
+});
+
+condutores.addEventListener('change', () => {
+  if (secao.value) consultar();
+});
+
+
+// ABRIR/FECHAR TABELA DE DIMENSÕES
+botaoTabela.addEventListener('click', () => {
+
+  const abrir = !tabelaWrap.classList.contains('visible');
+
+  tabelaWrap.classList.toggle('visible', abrir);
+
+  botaoTabela.textContent =
+    abrir ? 'Ocultar dimensões' : 'Visualizar dimensões';
+
+  if (abrir) atualizarDestaque();
+
+});
+
+
+// ABRIR/FECHAR TABELA DE POLEGADAS
+botaoPolegadas.addEventListener('click', () => {
+
+  const abrir = !polegadasWrap.classList.contains('visible');
+
+  polegadasWrap.classList.toggle('visible', abrir);
+
+  botaoPolegadas.textContent =
+    abrir ? 'Ocultar polegadas' : 'Visualizar polegadas';
+
+});
+
+
+// INICIALIZAÇÃO
+montarTabela();
+
+</script>
+
+</body>
+</html>
